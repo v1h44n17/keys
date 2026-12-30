@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show toolchain
+        run: xcodebuild -version && swiftc --version
+      - name: Build
+        run: ./build.sh
+      - name: Check the bundle
+        run: |
+          plutil -lint keys.app/Contents/Info.plist
+          codesign --verify --strict keys.app
+          test -f keys.app/Contents/Resources/Metadata.appintents/extract.actionsdata

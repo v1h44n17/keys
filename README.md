@@ -1,8 +1,24 @@
+<img src="docs/icon.png" width="128" alt="keys app icon">
+
 # keys
+
+[![Build](https://github.com/v1h44n17/keys/actions/workflows/build.yml/badge.svg)](https://github.com/v1h44n17/keys/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/v1h44n17/keys)](https://github.com/v1h44n17/keys/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A lightweight, native macOS menu bar utility that pulses, blinks and animates your MacBook's keyboard backlight. It is written in Swift with no third-party dependencies, and puts your original brightness and auto-brightness back when it stops or quits.
 
 Requires macOS 13 or later and a MacBook with a backlit keyboard.
+
+![The four tabs of the control panel: Patterns, Reactive, Timer and Settings](docs/panel.png)
+
+## Install
+
+1. Download the zip from the [latest release](https://github.com/v1h44n17/keys/releases/latest). It is built for Apple silicon; on an Intel MacBook, [build from source](#build-and-run).
+2. Unzip it and move `keys.app` to your Applications folder.
+3. Open it. macOS blocks it the first time because it isn't notarized: see [how to allow it](#opening-a-downloaded-build).
+
+`keys` has no Dock icon. Look for the keyboard symbol in the menu bar.
 
 ## Features
 
@@ -71,9 +87,15 @@ Each permission is only needed for the feature that uses it.
 | Screen Recording | Audio mode with system audio |
 | Microphone | Audio mode with the microphone |
 
+## Opening a downloaded build
+
+The app isn't notarized by Apple, so Gatekeeper blocks it the first time.
+
+- **macOS 15 and later:** try to open it, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
+- **macOS 13 and 14:** right-click the app and choose **Open**.
+
 ## Notes
 
-- **Opening a downloaded build:** the app isn't notarized, so Gatekeeper blocks it the first time. On macOS 13 and 14, right-click the app and choose **Open**. On macOS 15 and later, try to open it, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
 - **Not on the App Store:** the backlight is controlled through Apple's private `CoreBrightness.framework`, which App Store apps can't use. A macOS update could break it.
 - **Flashing lights:** fast speeds can exceed three flashes a second, which may trigger seizures in people with photosensitive epilepsy. The panel warns you when a pattern's set speed goes over that limit.
 - **After a crash or force quit:** your keyboard settings may not be restored. Turn auto-brightness back on in **System Settings > Keyboard**.
@@ -83,6 +105,10 @@ Each permission is only needed for the feature that uses it.
 - `keys.swift`: the backlight bridge, the controller that saves and restores keyboard state, and the entry point
 - `Sources/`: light modes, control panel and system integration
 - `build.sh`: compiles, bundles and signs `keys.app`
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
