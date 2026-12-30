@@ -83,3 +83,7 @@ Each permission is only needed for the feature that uses it.
 - `keys.swift`: the backlight bridge, the controller that saves and restores keyboard state, and the entry point
 - `Sources/`: light modes, control panel and system integration
 - `build.sh`: compiles, bundles and signs `keys.app`
+
+## License
+
+[MIT](LICENSE)
