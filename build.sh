@@ -24,7 +24,7 @@ if xcrun --find appintentsmetadataprocessor >/dev/null 2>&1 && [[ -f "$PROTOCOLS
     # The compiler wants just the list of protocol names, not the versioned file around it.
     plutil -extract constValueProtocols json -o "$BUILD/protocols.json" "$PROTOCOLS"
     INTENT_FLAGS=(-emit-const-values-path "$BUILD/keys.swiftconstvalues"
-                  -const-gather-protocols-list "$BUILD/protocols.json")
+                  -Xfrontend -const-gather-protocols-file -Xfrontend "$BUILD/protocols.json")
 fi
 
 # Compile first, so a failed build leaves any existing keys.app untouched.
