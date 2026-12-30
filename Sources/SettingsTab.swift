@@ -75,7 +75,8 @@ private struct LoginItemToggle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Toggle("Launch at login", isOn: Binding(get: { status == .enabled }, set: setEnabled))
+            // Passing setEnabled directly crashes the Swift 6.3 compiler (Xcode 26).
+            Toggle("Launch at login", isOn: Binding(get: { status == .enabled }, set: { setEnabled($0) }))
             if status == .requiresApproval {
                 Text("Waiting for your approval in System Settings.").caption()
                 Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() }
