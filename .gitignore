@@ -1,0 +1,15 @@
+# Build output
+*.app/
+*.dSYM/
+.build/
+build/
+dist/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
