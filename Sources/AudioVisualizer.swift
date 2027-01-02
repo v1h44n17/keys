@@ -16,13 +16,14 @@ final class AudioVisualizer: ObservableObject, LightSource {
     private let preferences: PreferencesStore
     private var capture: AudioCapture?
     private var meter = AudioLevelMeter()
-    private var envelope = AudioEnvelope()
+    private var envelope: AudioEnvelope
     /// Identifies the latest start(), so a slow start that was since cancelled shuts itself down.
     private var session = 0
     private var hasRequestedScreenAccess = false
 
     init(preferences: PreferencesStore) {
         self.preferences = preferences
+        envelope = AudioEnvelope(input: preferences.values.audioInput)
     }
 
     func start() {
@@ -34,7 +35,7 @@ final class AudioVisualizer: ObservableObject, LightSource {
         }
         state = .starting
         meter = AudioLevelMeter()
-        envelope = AudioEnvelope()
+        envelope = AudioEnvelope(input: preferences.values.audioInput)
         let capture = makeCapture(session: session)
         Task { [session] in
             do {

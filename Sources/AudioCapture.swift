@@ -57,13 +57,21 @@ struct AudioEnvelope {
     /// Bridges the gaps between audio buffers, which arrive slightly slower than frames.
     private static let holdTime = 0.15
 
+    /// The quietest sound that can reach full brightness. Anything below it is dimmed, not amplified.
+    private let minimumPeak: Double
     private var level = 0.0
     private var target = 0.0
-    private var peak = 0.01
+    private var peak: Double
     private var sinceReading = 0.0
 
+    init(input: AudioInput) {
+        // A microphone always picks up some room noise, while system audio is silent between sounds.
+        minimumPeak = input == .microphone ? 0.025 : 0.01
+        peak = minimumPeak
+    }
+
     mutating func update(_ reading: AudioLevelMeter.Reading?, delta: Double, sensitivity: Double) -> Double {
-        peak = max(0.01, peak * exp(-delta / Self.peakMemory))
+        peak = max(minimumPeak, peak * exp(-delta / Self.peakMemory))
         if let reading {
             sinceReading = 0
             let energy = 0.4 * Double(reading.rms) + Double(reading.bass)
